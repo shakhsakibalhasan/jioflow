@@ -93,6 +93,7 @@ export function createAccountService({env=process.env,fetcher=fetch}={}){
   const password=input.password||'';
   if(typeof password!=='string'||password&&(password.length<6||password.length>128))throw new RequestError('Initial passwords must contain 6–128 characters.');
   const jio=String(input.jio_id||'').trim();
+  if(input.role==='admin'&&!password)throw new RequestError('Enter a password of at least 6 characters for the Admin.');
   if(input.role==='agent'){
    if(!/^[A-Za-z0-9_-]{3,50}$/.test(jio)||!password)throw new RequestError('Enter a unique Jio ID (3–50 letters, numbers, _ or -) and a password of at least 6 characters.');
    await rpc('jf_validate_agent_id',{jio_id:jio});
@@ -105,6 +106,13 @@ export function createAccountService({env=process.env,fetcher=fetch}={}){
    const id=created?.id||created?.user?.id;if(!uuid.test(id||''))throw new RequestError('Agent identity could not be created.',502);
    try{await rpc('jf_finish_agent',{request_id:rid,agent_user:id,jio_id:jio})}catch(error){try{await call('/auth/v1/admin/users/'+id,{method:'DELETE',key:c.secret,token:c.secret})}catch{}throw error}
    return {user_id:id,message:'Agent created. Every new login requires approval from an Admin, Owner or Creator.'};
+  }
+  if(input.role==='admin'){
+   // Admins log in with the email and password set here. No verification email is sent.
+   const created=await call('/auth/v1/admin/users',{method:'POST',key:c.secret,token:c.secret,body:{email,password,email_confirm:true,user_metadata:{full_name:name}}});
+   const id=created?.id||created?.user?.id;if(!uuid.test(id||''))throw new RequestError('Admin identity could not be created.',502);
+   try{await rpc('jf_finish_admin',{request_id:rid,admin_user:id})}catch(error){try{await call('/auth/v1/admin/users/'+id,{method:'DELETE',key:c.secret,token:c.secret})}catch{}throw error}
+   return {user_id:id,message:'Admin created. They can log in now with this email and password.'};
   }
   // Auth delivers verification mail. Role assignment uses database records only.
   const invited=await call('/auth/v1/invite?redirect_to='+encodeURIComponent(c.origin+'/'),{method:'POST',key:c.secret,token:c.secret,body:{email,data:{full_name:name}}});
