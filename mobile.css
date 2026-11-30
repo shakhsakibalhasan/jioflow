@@ -1,0 +1,98 @@
+/* Phone layout (≤ 850px). Loaded last; wide screens are not affected. */
+.jf-bottom-nav{display:none}
+
+@media (max-width:850px){
+  html[data-jf-mobile] body{-webkit-text-size-adjust:100%}
+
+  /* ---------- Top bar: one compact line + full-width search ---------- */
+  html[data-jf-mobile] .topbar{position:sticky!important;top:0;z-index:60;display:block!important;padding:10px 12px 10px!important;min-height:0!important;height:auto!important;background:var(--card,#fff)!important;border-bottom:1px solid var(--line,#e6ebe3);box-shadow:0 2px 10px rgb(20 30 18 / 5%)}
+  html[data-jf-mobile] .topbar>.row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important;padding-right:96px;margin:0!important}
+  html[data-jf-mobile] .topbar .mobile-menu{width:40px!important;height:40px!important;flex:0 0 40px;border-radius:12px!important}
+  html[data-jf-mobile] .topbar .business-context{flex:1 1 auto;min-width:0;line-height:1.15}
+  html[data-jf-mobile] .topbar .business-context small{display:block;font-size:11px!important;color:var(--muted,#7b847c)}
+  html[data-jf-mobile] .topbar .business-context strong{display:block;font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-jf-mobile] .topbar .workspace-search122{order:3;flex:0 0 calc(100% + 96px)!important;width:calc(100% + 96px)!important;max-width:none!important;margin:2px 0 0!important}
+  html[data-jf-mobile] .topbar .workspace-search122 input{height:42px!important;border-radius:12px!important;font-size:16px!important;padding-left:14px!important}
+  html[data-jf-mobile] .topbar .top-actions{position:absolute!important;top:10px;right:12px;display:flex!important;align-items:center;gap:8px!important;margin:0!important;width:auto!important}
+  html[data-jf-mobile] .topbar .top-actions summary,
+  html[data-jf-mobile] .topbar .top-actions>button,
+  html[data-jf-mobile] .topbar .top-actions .icon{width:40px!important;height:40px!important;min-width:40px!important;border-radius:12px!important}
+  html[data-jf-mobile] .notification-list{position:fixed!important;left:8px!important;right:8px!important;top:64px!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 150px)!important;border-radius:16px!important}
+
+  /* ---------- Drawer ---------- */
+  html[data-jf-mobile] body:has(.sidebar.open) .topbar{z-index:1}
+  html[data-jf-mobile] .sidebar{width:min(300px,84vw)!important;z-index:90!important;padding:20px 14px calc(20px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;border-radius:0 18px 18px 0}
+  html[data-jf-mobile] .sidebar button[data-section]{min-height:44px;font-size:15px!important}
+
+  /* ---------- Page content ---------- */
+  html[data-jf-mobile] .content{padding:14px 12px 96px!important}
+  html[data-jf-mobile] body.jf-has-bottom-nav .content{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  html[data-jf-mobile] .footer{display:none!important}
+  html[data-jf-mobile] #view .heading{display:block!important;margin:4px 0 14px!important;padding:0!important}
+  html[data-jf-mobile] #view .heading h1{font-size:24px!important;line-height:1.15!important;margin:0 0 2px!important}
+  html[data-jf-mobile] #view .heading p{font-size:13px!important;margin:0!important}
+  html[data-jf-mobile] #view .heading>.row{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;margin-top:12px!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  html[data-jf-mobile] #view .heading>.row::-webkit-scrollbar{display:none}
+  html[data-jf-mobile] #view .heading .row{flex-wrap:nowrap!important;gap:8px!important}
+  html[data-jf-mobile] #view .heading button{flex:0 0 auto;height:40px!important;min-height:40px!important;padding:0 14px!important;font-size:13px!important;border-radius:12px!important;white-space:nowrap}
+  html[data-jf-mobile] #view .heading button.icon{width:40px!important;padding:0!important}
+  html[data-jf-mobile] .page-options-menu{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:auto!important;z-index:95!important}
+  html[data-jf-mobile] .card{border-radius:16px!important}
+  html[data-jf-mobile] #view section.card,html[data-jf-mobile] #view .card.live-record-panel{padding:12px!important}
+
+  /* Touch-friendly controls; 16px text stops iOS from zooming into fields. */
+  html[data-jf-mobile] input[type=text],html[data-jf-mobile] input[type=search],html[data-jf-mobile] input[type=tel],
+  html[data-jf-mobile] input[type=email],html[data-jf-mobile] input[type=number],html[data-jf-mobile] input[type=password],
+  html[data-jf-mobile] input[type=date],html[data-jf-mobile] input:not([type]),html[data-jf-mobile] select,html[data-jf-mobile] textarea{font-size:16px!important;min-height:42px}
+  html[data-jf-mobile] #view button:not(.switch):not(.icon):not(.jf-bottom-nav button){min-height:38px}
+
+  /* ---------- Dashboard tiles ---------- */
+  html[data-jf-mobile] #view .metric-tile{padding:12px!important;min-height:0!important;border-radius:16px!important}
+  html[data-jf-mobile] #view .metric-tile .label{font-size:12px!important}
+  html[data-jf-mobile] #view .metric-tile strong{font-size:22px!important}
+  html[data-jf-mobile] #view .metric-tile .previous-line,html[data-jf-mobile] #view .metric-tile .metric-context{font-size:10px!important;line-height:1.25!important}
+  html[data-jf-mobile] #view .metric-icon{transform:scale(.85);transform-origin:top right}
+
+  /* ---------- Tables become cards ---------- */
+  html[data-jf-mobile] #view .table-wrap{overflow:visible!important;border:0!important;background:transparent!important;padding:0!important;max-height:none!important}
+  html[data-jf-mobile] #view table.jf-cards{display:block!important;width:100%!important;min-width:0!important;border:0!important;table-layout:auto!important}
+  html[data-jf-mobile] #view table.jf-cards>colgroup,html[data-jf-mobile] #view table.jf-cards>thead{display:none!important}
+  html[data-jf-mobile] #view table.jf-cards>tbody{display:flex!important;flex-direction:column;gap:10px}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr{position:relative;display:block!important;padding:12px 14px!important;background:var(--card,#fff)!important;border:1px solid var(--line,#e6ebe3)!important;border-radius:16px!important;box-shadow:0 1px 3px rgb(20 30 18 / 5%)}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:auto!important;max-width:none!important;min-width:0!important;padding:6px 0!important;border:0!important;text-align:right!important;white-space:normal!important;overflow:visible!important;font-size:14px;background:transparent!important;height:auto!important}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td+td{border-top:1px dashed var(--line,#e6ebe3)!important}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td::before{content:attr(data-label);flex:0 0 auto;max-width:45%;text-align:left;font-size:12px;font-weight:500;color:var(--muted,#7b847c)}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td[data-label=""]::before{display:none}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td[data-label=""]{justify-content:flex-start;text-align:left!important}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td>*{min-width:0;max-width:100%}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td.jf-cell-select{position:absolute!important;top:10px;right:12px;padding:0!important;border:0!important;z-index:1}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td.jf-cell-select+td{border-top:0!important;padding-right:34px!important}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td.jf-cell-select input{width:22px;height:22px}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td.jf-cell-actions{flex-wrap:wrap;justify-content:flex-end}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td.jf-cell-actions::before{display:none}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td[colspan]{display:block!important;text-align:center!important}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td[colspan]::before{display:none}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td.jf-cell-title{justify-content:flex-start;text-align:left!important;font-size:15px;padding-top:0!important}
+  html[data-jf-mobile] #view table.jf-cards>tbody>tr>td.jf-cell-title::before{display:none}
+  html[data-jf-mobile] #view table.jf-cards .row.nowrap{flex-wrap:wrap}
+  html[data-jf-mobile] #view table.jf-cards .table-product-img{width:44px!important;height:44px!important}
+
+  /* ---------- Pagination bar sits above the bottom navigation ---------- */
+  html[data-jf-mobile] .record-footer106{left:0!important;width:100%!important;bottom:0!important;padding:8px 12px!important;gap:8px!important;border-radius:16px 16px 0 0!important;font-size:13px}
+  html[data-jf-mobile] body.jf-has-bottom-nav .record-footer106{bottom:calc(64px + env(safe-area-inset-bottom))!important}
+  html[data-jf-mobile] .record-footer106>div{gap:6px!important}
+  html[data-jf-mobile] .record-footer106 button{min-height:36px!important;padding:0 12px!important}
+  html[data-jf-mobile] .record-footer106 input,html[data-jf-mobile] .record-footer106 select{min-height:36px!important;height:36px!important}
+
+  /* ---------- Dialogs open as bottom sheets ---------- */
+  html[data-jf-mobile] dialog[open]{width:100%!important;max-width:100%!important;max-height:92vh!important;margin:auto 0 0!important;border-radius:20px 20px 0 0!important;padding-bottom:env(safe-area-inset-bottom)!important;overflow:auto!important}
+
+  /* ---------- Bottom navigation ---------- */
+  .jf-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--card,#fff);border-top:1px solid var(--line,#e6ebe3);box-shadow:0 -4px 16px rgb(20 30 18 / 7%)}
+  .jf-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border:0;border-radius:14px;background:transparent;color:var(--muted,#7b847c);font:inherit;font-size:11px;font-weight:600;line-height:1.1;-webkit-tap-highlight-color:transparent}
+  .jf-bottom-nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .jf-bottom-nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jf-bottom-nav button[aria-current=page]{color:var(--ink,#18221a);background:var(--soft,#edf5e3)}
+  .jf-bottom-nav button[aria-current=page] svg{color:var(--green,#447a36)}
+  .jf-bottom-nav button:active{transform:scale(.96)}
+}
