@@ -2,7 +2,7 @@
 // Everything here is inert on wide screens; mobile.css decides what is shown.
 const PHONE = '(max-width: 850px)';
 const SHORT = {import: 'Import', followups: 'Follow-ups', agentreports: 'Reports', settings: 'Settings', accounts: 'Access', team: 'Team', profit: 'Profit', dashboard: 'Home', products: 'Products', orders: 'Orders'};
-const TITLE = /^(product|customer|name|agent|user|business|account|admin)/i;
+const TITLE = /^(product|customer|name|agent|user|business|account|admin|order \/ customer)/i;
 const MORE_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h10"></path></svg>';
 
 export function shortLabel(section, text) {
@@ -20,12 +20,14 @@ export function labelTable(table) {
     [...tr.children].forEach((td, i) => {
       const label = heads[i] || '';
       if (td.dataset.label !== label) td.dataset.label = label;
+      const col = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (td.dataset.col !== col) td.dataset.col = col;
       td.classList.toggle('jf-cell-select', !label && !!td.querySelector('input[type=checkbox]'));
       td.classList.toggle('jf-cell-actions', /^actions?$/i.test(label));
     });
-    // The first name-like column becomes the card's title.
-    const title = [...tr.children].find(td => td.dataset.label);
-    [...tr.children].forEach(td => td.classList.toggle('jf-cell-title', td === title && TITLE.test(td.dataset.label)));
+    // The first name-like column (Product, Customer…) becomes the card's title and moves to the top.
+    const title = [...tr.children].find(td => TITLE.test(td.dataset.label || ''));
+    [...tr.children].forEach(td => td.classList.toggle('jf-cell-title', td === title));
   });
   table.dataset.jfLabels = key;
   table.dataset.jfRows = String(rows.length);
