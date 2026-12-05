@@ -23,7 +23,7 @@ function tiles(data){
   ['New',number(data?.new),'spark','New','Not worked yet'],
   ['Completed',number(data?.worked),'edit','worked201',rate.toFixed(1)+'% of permanent clients · status updated'],
   ['Confirm',number(data?.confirmed),'check','confirmed','Confirmed status'],
-  [ranged?'Revenue (period)':'Revenue','৳'+number(data?.revenue),'money',null,'Orders excluding draft and cancelled','pm-dark201'],
+  [ranged?'Revenue (period)':'Revenue','৳'+number(data?.revenue),'money',null,'Orders excluding draft and cancelled'],
   ["Today's Callbacks",number(data?.callbacks_today),'phone','callbacks_today201','Due today, including missed'],
   ...(ranged?[['Contacted (period)',number(data?.contacted),'phone',null,'Calls and status updates']]:[])
  ];
