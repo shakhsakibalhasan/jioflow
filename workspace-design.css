@@ -1383,4 +1383,4 @@ dialog.corporate-modal134.account-edit190:has(.form-grid),
 [data-mode=dark] .permanent-tiles201 .permanent-tile201:not(.pm-dark201){background:var(--card,#1b211b);color:var(--ink,#eef3ea)}
 [data-mode=dark] .permanent-tile201:not(.pm-dark201) .pm-label201,[data-mode=dark] .permanent-tile201:not(.pm-dark201) .pm-foot201{color:inherit}
 /* Page switch preview: keep it in normal flow below the page title so the swap to the real page never jumps. */
-html #app .workspace-transition165>.workspace-preview165{position:relative;inset:auto;top:auto;max-height:none}
+html #app .workspace-transition165>.workspace-preview165{position:relative;inset:auto;top:auto;max-height:none;overflow:visible;contain:none}
