@@ -1,0 +1,5 @@
+-- Applied 2026-12-05 (migrations followup_page_dashboard_metric_tabs, dashboard_assigned_excludes_permanent).
+-- jf_followup_page171: sub171 'metric:<status>' (whitelisted) filters the Follow-ups list by the same metric
+--   a Dashboard box shows (confirmed, completed, pending, connected, positive, callbacks, ...).
+-- jf_workspace_summary: "assigned" counts regular assigned customers only (not permanent clients), matching
+--   the Follow-ups Assigned tab. Previous body saved in jioflow_private.function_backups.
