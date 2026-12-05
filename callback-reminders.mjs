@@ -90,9 +90,10 @@ export function createCallbackReminders({client,document:doc=globalThis.document
    const signature=due.map(r=>r.id).join(',');
    if(signature!==inboxSignature){inboxSignature=signature;Promise.resolve(onInbox()).catch(()=>{})}
    // The callback time is calculated by the database, avoiding PC clock drift.
-   // Poll every <=5 seconds as a fallback for throttled/background browser tabs.
+   // Wake exactly at the next known callback; otherwise check every 15 seconds (was 5s, which was
+   // most of all database requests). New callbacks saved in this tab trigger an immediate refresh.
    const next=Date.parse(result?.next_at)-Date.parse(result?.server_time);
-   const delay=Number.isFinite(next)&&next>0?Math.min(5000,Math.max(50,next)):5000;
+   const delay=Number.isFinite(next)&&next>0?Math.min(15000,Math.max(50,next)):15000;
    timer=setTimer(refresh,delay);
   }catch(error){
    if(turn===version&&scope===own){
