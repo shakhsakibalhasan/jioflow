@@ -1346,3 +1346,12 @@ dialog.corporate-modal134.account-edit190:has(.form-grid),
 .pull-settings-panel .pull-source-choice .pull-source-name{min-width:0;overflow-wrap:anywhere}
 .pull-settings-panel .pull-source-choice .pull-choice-count{font-size:10px!important;white-space:nowrap!important;font-weight:650!important;letter-spacing:0;max-width:140px}
 @media(max-width:400px){.pull-settings-panel .pull-source-choice .pull-choice-count{font-size:9px!important}}
+
+/* Agent Reports: switch between the regular follow-up report and the Permanent clients report. */
+.report-view-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line,#e6ebe3);border-radius:12px;background:var(--card,#fff);align-self:center}
+.report-view-switch button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted,#7b847c);cursor:pointer;white-space:nowrap}
+.report-view-switch button[aria-selected=true]{background:var(--ink,#18221a);color:#fff}
+.permanent-report-table .link-button{background:none;border:0;padding:0;font:inherit;font-weight:650;color:var(--ink,#18221a);cursor:pointer;text-align:left}
+.permanent-report-table .link-button:hover{text-decoration:underline}
+.permanent-report-table td,.permanent-report-table th{white-space:nowrap}
+.permanent-report-table tfoot th{border-top:2px solid var(--line,#e6ebe3);font-weight:700}
