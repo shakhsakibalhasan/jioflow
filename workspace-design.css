@@ -1370,3 +1370,15 @@ dialog.corporate-modal134.account-edit190:has(.form-grid),
 .permanent-list-title201{margin-top:22px!important;font-size:18px}
 @media (max-width:1100px){.permanent-tiles201{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.permanent-tiles201{grid-template-columns:1fr 1fr;gap:10px}.permanent-tiles201 .permanent-tile201{min-height:96px;padding:12px}}
+/* Permanent Overview tiles use their own classes so shared dashboard painters never rewrite them. */
+.permanent-tiles201 .permanent-tile201{background:linear-gradient(115deg,#fff 20%,color-mix(in srgb,var(--accent,#b5f450) 14%,#fff));border:0;border-radius:17px;padding:17px 18px;box-shadow:0 1px 2px rgba(28,48,18,.04);min-height:132px;color:#18221a}
+.permanent-tile201 .pm-label201{font-size:12px;font-weight:500;color:#18221a}
+.permanent-tile201 .pm-row201{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.permanent-tile201 .pm-row201 strong{font-size:26px;font-weight:600;letter-spacing:-.65px;line-height:1.1}
+.permanent-tile201 .pm-icon201{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#f1f5eb;border:1px solid #e0e8d8;color:#6b8059;flex:none}
+.permanent-tile201 .pm-foot201{font-size:11px;color:#5d665e}
+.permanent-tiles201 .permanent-tile201.pm-dark201{background:#111511;color:#fff}
+.permanent-tile201.pm-dark201 .pm-label201,.permanent-tile201.pm-dark201 .pm-foot201{color:#dfe6dc}
+.permanent-tile201.pm-dark201 .pm-icon201{background:#232a22;border-color:#323b30;color:var(--accent,#b5f450)}
+[data-mode=dark] .permanent-tiles201 .permanent-tile201:not(.pm-dark201){background:var(--card,#1b211b);color:var(--ink,#eef3ea)}
+[data-mode=dark] .permanent-tile201:not(.pm-dark201) .pm-label201,[data-mode=dark] .permanent-tile201:not(.pm-dark201) .pm-foot201{color:inherit}

@@ -13,17 +13,17 @@ function periodWindow(value){
  return {report_start:start.toISOString(),report_end:now.toISOString()};
 }
 
-const icon=d=>`<span class="metric-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span>`;
+const icon=d=>`<span class="pm-icon201"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span>`;
 const ICONS={users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',spark:'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6',check:'M20 6 9 17l-5-5',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z',cart:'M5 4h14v17H5zM9 2h6v4H9zM8 11h8M8 15h8',money:'M3 6h18v12H3zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6',phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z'};
 
 function tiles(data){
  const ranged=!!data?.ranged,rate=Number(data?.total)?100*Number(data.worked||0)/Number(data.total):0;
  return [
   ['Total Permanent',number(data?.total),'users','all','All permanent clients'],
-  ['New',number(data?.new),'spark','New','Not worked yet','brand-new201'],
+  ['New',number(data?.new),'spark','New','Not worked yet'],
   ['Completed',number(data?.worked),'edit','worked201',rate.toFixed(1)+'% of permanent clients · status updated'],
-  ['Confirm',number(data?.confirmed),'check','confirmed','Confirmed status','brand-confirmed'],
-  [ranged?'Revenue (period)':'Revenue','৳'+number(data?.revenue),'money',null,'Orders excluding draft and cancelled','metric-dark'],
+  ['Confirm',number(data?.confirmed),'check','confirmed','Confirmed status'],
+  [ranged?'Revenue (period)':'Revenue','৳'+number(data?.revenue),'money',null,'Orders excluding draft and cancelled','pm-dark201'],
   ["Today's Callbacks",number(data?.callbacks_today),'phone','callbacks_today201','Due today, including missed'],
   ...(ranged?[['Contacted (period)',number(data?.contacted),'phone',null,'Calls and status updates']]:[])
  ];
@@ -31,7 +31,7 @@ function tiles(data){
 
 function markup(data,loading=false){
  return `<div class="permanent-overview-head201"><div><h2>Overview</h2><p class="small muted">Permanent clients only · status counts are current${data?.ranged?' · orders and revenue: selected period':''}</p></div><label class="permanent-period201"><span class="sr-only">Overview period</span><select data-permanent-period201 aria-label="Overview period">${periods201.map(([v,l])=>`<option value="${v}" ${v===period201?'selected':''}>${l}</option>`).join('')}</select></label></div>
- <div class="permanent-tiles201">${tiles(data).map(([label,value,ic,sub,foot,extra=''])=>`<${sub?'button type="button"':'section'} class="card insight-tile metric-tile permanent-tile201 ${extra}" ${sub?`data-permanent-sub201="${esc(sub)}"`:''} aria-label="${esc(label)}: ${esc(value)}"><span class="tile-label">${esc(label)}</span><div class="metric-balanced"><strong>${loading?'—':esc(value)}</strong><div class="metric-indicators">${icon(ICONS[ic])}</div></div><small class="metric-context">${loading?'Updating totals…':esc(foot)}${sub?' ↗':''}</small></${sub?'button':'section'}>`).join('')}</div>
+ <div class="permanent-tiles201">${tiles(data).map(([label,value,ic,sub,foot,extra=''])=>`<${sub?'button type="button"':'section'} class="card permanent-tile201 ${extra}" ${sub?`data-permanent-sub201="${esc(sub)}"`:''} aria-label="${esc(label)}: ${esc(value)}"><span class="pm-label201">${esc(label)}</span><div class="pm-row201"><strong>${loading?'—':esc(value)}</strong>${icon(ICONS[ic])}</div><small class="pm-foot201">${loading?'Updating totals…':esc(foot)}${sub?' ↗':''}</small></${sub?'button':'section'}>`).join('')}</div>
  <h2 class="permanent-list-title201">Client List</h2>`;
 }
 
