@@ -70,7 +70,7 @@ export async function bindRecordPanel({root,context,client,openForm,reload,navig
  if(section==='followups'){
   for(const tab of [...root.querySelectorAll('[data-original-tab]')]){const key=tabStatus(tab.dataset.originalTab);if((context.accountRole==='Agent'?['assigned','unassigned','cancelled','callbacks']:['cancelled']).includes(key))tab.remove();else if(key==='all')tab.parentElement.append(tab)}
   if((context.accountRole==='Agent'?['assigned','unassigned','cancelled','callbacks']:['cancelled']).includes(filters.status))filters.status='all';
-  filters._date_desc132=context.accountRole==='Agent';if(context.accountRole==='Agent'){filters._exclude_permanent134=!filters._global_search135;root.querySelectorAll('[data-original-tab]').forEach(tab=>{if(tabStatus(tab.dataset.originalTab)==='permanent')tab.remove()})}
+  filters._date_desc132=false;/* agents see the same oldest-date-first order as admins */if(context.accountRole==='Agent'){filters._exclude_permanent134=!filters._global_search135;root.querySelectorAll('[data-original-tab]').forEach(tab=>{if(tabStatus(tab.dataset.originalTab)==='permanent')tab.remove()})}
  }
  root.querySelectorAll('[data-original-tab]').forEach(tab=>{if(tabStatus(tab.dataset.originalTab)==='cancelled')tab.remove()});
  if(section==='followups'&&!filters._global_search135){Object.assign(filters,normalizeFollowup171(filters,context.accountRole));filters._exclude_permanent134=false;}
