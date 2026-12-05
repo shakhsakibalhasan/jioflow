@@ -1,0 +1,7 @@
+-- Applied 2026-12-05 (migrations permanent_list_completed_and_callbacks_tabs, permanent_overview_callbacks_match_list).
+-- jf_workspace_page_staff73 / jf_agent_page78 / jf_workspace_page_rls73 gained two status filters and counts
+-- (previous bodies saved in jioflow_private.function_backups):
+--   worked201          : permanent clients whose status is anything other than New ("Completed")
+--   callbacks_today201 : follow-up status 'callback' due before the end of today (Asia/Dhaka), missed ones included
+-- jf_followup_page171 passes sub171 worked201 / callbacks_today201 / confirmed straight through for the permanent bucket.
+-- jf_permanent_overview's "Today's Callbacks" uses the same definition as the list filter.
