@@ -10,7 +10,7 @@ import {openAssignmentPicker,openUnassignmentPicker153} from './assignment-picke
 import {paintMetricTrend} from './metric-trend.mjs';
 import {cachedReadRpc,recordPage,invalidateRecordPages} from './record-cache.mjs';
 import {bindRecordPanel} from './record-panel.mjs';
-import {recordTarget,recordStatus} from './record-routing.mjs';
+import {recordTarget,recordStatus,followupTarget201} from './record-routing.mjs';
 import {startSlotLayout,applySlotLayout,editableLayoutElements,repairDashboardMetricRows} from './slot-layout.mjs';
 import {readImportFile} from './live-customer-import.mjs';
 import {bindLiveOrders} from './online-orders.mjs';
@@ -53,7 +53,7 @@ export async function bindWorkspaceTools({root,context,client,openForm,reload,na
  const previousTask=summaryNeeded&&reportWindow.report_start?capture(cachedReadRpc(client,'jf_workspace_summary',{target_shop:shop.id,report_start:new Date(new Date(reportWindow.report_start).getTime()-(new Date(reportWindow.report_end).getTime()-new Date(reportWindow.report_start).getTime())).toISOString(),report_end:reportWindow.report_start})):null;
  const financeTask=['dashboard','profit','profitdetail','agentreports','orders'].includes(section)&&permitted('profit')?capture(client.rpc('jf_order_finance167',{target_shop:shop.id,...reportWindow})):null;
  const agentTask=['dashboard','agentreports','agentdetail'].includes(section)&&staff?capture(client.rpc('jf_agent_totals',{target_shop:shop.id})):null;
- const browse=(entity='customers',status='all',agent_id=null,source='')=>{const destination=entity==='orders'?'orders':'followups';if(status==='processing188')return navigate('followups',{group171:'assigned',sub171:'processing176',status:'all',...reportWindow});if(section==='dashboard'){root.ownerDocument.documentElement.dataset.jfRecordScroll=destination+':'+shop.id;root.ownerDocument.documentElement.dataset.jfRecordScrollAt=String(Date.now())}return navigate(destination,{entity,status:recordStatus(status),agent_id,source,...reportWindow})};
+ const browse=(entity='customers',status='all',agent_id=null,source='')=>{const destination=entity==='orders'?'orders':'followups';if(status==='processing188')return navigate('followups',{group171:'assigned',sub171:'processing176',status:'all',...reportWindow});if(section==='dashboard'){root.ownerDocument.documentElement.dataset.jfRecordScroll=destination+':'+shop.id;root.ownerDocument.documentElement.dataset.jfRecordScrollAt=String(Date.now())}/* Dashboard boxes open the matching Follow-ups tab; order/money boxes open Profit (the old Orders page is retired). */const s201=recordStatus(status);if(entity==='orders'&&s201!=='confirmed')return navigate('profit',{entity:'orders',status:'confirmed',...(agent_id?{agent_id}:{}),...reportWindow});const t201=followupTarget201(s201);return navigate(t201.section,{...t201.filters,...(agent_id?{agent_id}:{}),...(source?{source}:{}),...reportWindow})};
  let financeCache=null,reportTotals=null,currentSummary=null;
  const isOrders=['orders','courier'].includes(section);
  const metrics={
