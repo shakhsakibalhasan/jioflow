@@ -1387,3 +1387,6 @@ html #app .workspace-transition165>.workspace-preview165{position:relative;inset
 
 /* Follow-ups > Permanent Clients shows only the head tab. */
 #app .followup-tabs171[hidden]{display:none!important}
+
+/* Follow-up table pills: always one line (font shrinks to fit, see fitRecordPills201). */
+#app [data-record-rows] td .record-status-pill.pill-one-line201{white-space:nowrap!important;max-width:none!important;overflow:visible}
