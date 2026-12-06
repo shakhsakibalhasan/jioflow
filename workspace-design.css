@@ -1389,4 +1389,4 @@ html #app .workspace-transition165>.workspace-preview165{position:relative;inset
 #app .followup-tabs171[hidden]{display:none!important}
 
 /* Follow-up table pills: always one line (font shrinks to fit, see fitRecordPills201). */
-#app [data-record-rows] td .record-status-pill.pill-one-line201{white-space:nowrap!important;max-width:none!important;overflow:visible}
+#app [data-record-rows] td .record-status-pill.pill-one-line201{white-space:nowrap!important;max-width:none!important;overflow:visible;padding-left:7px!important;padding-right:7px!important;letter-spacing:-.1px}
