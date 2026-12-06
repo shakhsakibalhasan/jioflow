@@ -1384,3 +1384,6 @@ dialog.corporate-modal134.account-edit190:has(.form-grid),
 [data-mode=dark] .permanent-tile201:not(.pm-dark201) .pm-label201,[data-mode=dark] .permanent-tile201:not(.pm-dark201) .pm-foot201{color:inherit}
 /* Page switch preview: keep it in normal flow below the page title so the swap to the real page never jumps. */
 html #app .workspace-transition165>.workspace-preview165{position:relative;inset:auto;top:auto;max-height:none;overflow:visible;contain:none}
+
+/* Follow-ups > Permanent Clients shows only the head tab. */
+#app .followup-tabs171[hidden]{display:none!important}
