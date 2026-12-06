@@ -131,8 +131,10 @@ export async function bindWorkspaceTools({root,context,client,openForm,reload,na
        // Lightweight configuration refresh; no page reload or layout re-render.
        const cardTimer=setInterval(()=>{
          if(!current()||!card.isConnected){clearInterval(cardTimer);return;}
+         // Background refresh only while the tab is visible; the Pull button always re-checks just before taking orders.
+         if(card.ownerDocument.hidden)return;
          fetchPullState().then(showPullState).catch(()=>{});
-       },15000);
+       },60000);
        button.onclick=async()=>{
          if(button.disabled)return;
          button.disabled=true;

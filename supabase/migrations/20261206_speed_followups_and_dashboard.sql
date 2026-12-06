@@ -1,0 +1,17 @@
+-- Applied 2026-12-06 on Jio-Flow (migrations: completed_bucket_precheck, latest_order_cache,
+-- latest_order_cache_import_batch_refresh, staff_page_uses_latest_order_cache, followup_page_result_cache,
+-- dashboard_result_cache). Previous function bodies are in jioflow_private.function_backups.
+--
+-- 1. Completed tab/counts: "not jf_unworked176(...)" is now preceded by a hashed pre-check
+--    (customer has a finished follow-up) in jf_workspace_page_staff73 / jf_agent_page78 / jf_workspace_page_rls73.
+--    Identical results; Completed tab 5.5-8.5s -> ~0.6-1.1s.
+-- 2. jioflow_private.jf_latest_order201: latest order per customer, maintained by statement-level triggers on
+--    jf_latest_history117, jf_history_summary117, jf_orders, jf_payments, jf_order_items, jf_products (see
+--    20261206_latest_order_cache.sql). History imports defer the trigger (jioflow.lo_defer201) and refresh the
+--    batch's customers once at the end of jf_history_import 'process' (import speed unchanged, ~4.1-4.2s / 500 rows).
+--    jf_workspace_page_staff73 reads it via jf_latest_orders201 instead of rebuilding jf_latest_orders166.
+-- 3. public.jf_followup_page171 caches its result in jioflow_private.jf_page_cache201, keyed by shop, scope
+--    (staff / user), filters, page and the shop's jf_changes152 versions (transactional), max 60s.
+--    The previous body lives in jioflow_private.jf_followup_page_compute201.
+-- 4. jf_dashboard_kpi155, jf_workspace_summary, jf_order_finance167, jf_agent_report: renamed to *_compute201
+--    and wrapped by cached versions (per user, same versions + 60s rule).
