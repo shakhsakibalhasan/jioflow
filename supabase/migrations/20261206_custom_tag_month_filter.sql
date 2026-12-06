@@ -3,3 +3,5 @@
 -- 'month:<Month>' and then match every value whose first word is that month, any year
 -- (month:January -> "January 2025" + "January 2026"). Exact values from the sheet work as before.
 -- Previous bodies saved in jioflow_private.function_backups (note 'before custom tag month filter').
+-- Follow-up (migration custom_tag_all_months_single_option): 'month:*' = any value whose first word is a
+-- month name (the single "All months" option in Custom tag 1 and Custom tag 2).
