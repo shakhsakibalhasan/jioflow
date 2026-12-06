@@ -1,0 +1,5 @@
+-- Applied 2026-12-06 (migration custom_tag_all_month_filter).
+-- jf_workspace_page_staff73 / jf_agent_page78 / jf_workspace_page_rls73: af_tag / af_tag2 also accept
+-- 'month:<Month>' and then match every value whose first word is that month, any year
+-- (month:January -> "January 2025" + "January 2026"). Exact values from the sheet work as before.
+-- Previous bodies saved in jioflow_private.function_backups (note 'before custom tag month filter').
