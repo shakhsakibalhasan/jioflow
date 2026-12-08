@@ -1,0 +1,6 @@
+-- Agents can edit their own customers but can no longer create new customers.
+-- Applied as a patch of public.jf_save_customer (backup saved in jioflow_private.function_backups):
+-- after the existing permission check:
+--   if customer_id is null and not jioflow_private.has_permission(target_shop,'assign') then
+--     raise exception 'Agents cannot add customers.' using errcode='42501';
+--   end if;
