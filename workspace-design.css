@@ -1390,3 +1390,17 @@ html #app .workspace-transition165>.workspace-preview165{position:relative;inset
 
 /* Follow-up table pills: always one line (font shrinks to fit, see fitRecordPills201). */
 #app [data-record-rows] td .record-status-pill.pill-one-line201{white-space:nowrap!important;max-width:none!important;overflow:visible;padding-left:7px!important;padding-right:7px!important;letter-spacing:-.1px}
+/* 201: black Revenue box — readable badge, icon and comparison line */
+:root #app .layout #view .revenue-dark156 .change-badge,:root #app .layout #view .metric-dark .change-badge{background:rgba(255,255,255,.14)!important;color:#fff!important}
+:root #app .layout #view :is(.revenue-dark156,.metric-dark) .change-badge.trend-up{background:#1d4a2b!important;color:#a8f0bc!important}
+:root #app .layout #view :is(.revenue-dark156,.metric-dark) .change-badge.trend-down{background:#5b2523!important;color:#ffc4bd!important}
+:root #app .layout #view :is(.revenue-dark156,.metric-dark) .metric-icon{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important;color:#d4f5a8!important}
+:root #app .layout #view :is(.revenue-dark156,.metric-dark) .metric-icon svg{color:#d4f5a8!important;stroke:currentColor}
+:root #app .layout #view :is(.revenue-dark156,.metric-dark) .previous-line{color:#cfdacb!important}
+/* 201: comparison line stays on one line and never runs into the value */
+#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile) .previous-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile) .previous-line:empty{display:none!important}
+#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile) .change-badge[hidden]{display:none!important}
+/* 201: no colour fade while boxes are drawn on a page switch (stops the flicker) */
+#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile),#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile) *{transition:none!important;animation:none!important}
+@media(hover:hover){#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile):hover{transition:transform .16s ease!important}}
