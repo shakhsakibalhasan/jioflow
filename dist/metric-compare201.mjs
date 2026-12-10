@@ -1,7 +1,7 @@
 // Dashboard comparisons: every box shows the same number for the comparison period.
 // Lifetime -> today's figure; Today -> yesterday; Last 7 / 30 days -> the 7 / 30 days before;
 // This month -> the same days last month; Last month -> the month before; custom -> the same length before.
-import {paintMetricTrend} from './metric-trend.mjs';
+import {paintMetricTrend} from './metric-trend.mjs?v=cb589dfdb4';
 
 const DAY=86400000,TZ=21600000; // Asia/Dhaka is UTC+6 all year
 const dhaka=ms=>new Date(ms+TZ); // read with getUTC*

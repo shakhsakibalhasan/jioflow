@@ -1,5 +1,5 @@
-import {cachedFilterLabels,loadFilterLabels,DEFAULT_FILTER_LABELS} from './filter-labels.mjs';
-import{resetFollowup171}from'./custom-statuses.mjs';
+import {cachedFilterLabels,loadFilterLabels,DEFAULT_FILTER_LABELS} from './filter-labels.mjs?v=cb589dfdb4';
+import{resetFollowup171}from'./custom-statuses.mjs?v=cb589dfdb4';
 const optionCache149=new WeakMap();
 export function invalidateFilterOptions152(client){optionCache149.delete(client)}
 export function loadFilterOptions149(client,shop){
@@ -9,7 +9,7 @@ export function loadFilterOptions149(client,shop){
  const entry={at:Date.now(),promise:null};entry.promise=client.rpc('jf_followup_filter_options',{target_shop:shop}).catch(error=>{if(cache.get(key)===entry)cache.delete(key);throw error});
  cache.clear();cache.set(key,entry);return entry.promise;
 }
-import {bindPeriodPicker135,periodWindow135,periodChoices135,periodIso135} from './header-controls.mjs';
+import {bindPeriodPicker135,periodWindow135,periodChoices135,periodIso135} from './header-controls.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const advancedFilterKeys=['af_order_date','af_created_from','af_created_to','af_updated_from','af_updated_to','af_imported_status','af_agent','af_sku','af_source','af_call_status','af_customer_status','af_tag','af_tag2','af_tag3','af_payment_ranges','af_payment_basis','af_order_from','af_order_to','af_range'];
 const dateValue=d=>[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');

@@ -1,4 +1,4 @@
-import {courierPreset} from './courier-presets.mjs';
+import {courierPreset} from './courier-presets.mjs?v=cb589dfdb4';
 // Shared connection catalog. Only installed adapters may claim live capabilities.
 export const courierCatalog=Object.freeze([
  {id:'steadfast',name:'Steadfast',adapter:'steadfast',fields:[['api_key','API Key'],['secret_key','Secret Key']],booking:true,tracking:true,history:true},

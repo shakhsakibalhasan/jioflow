@@ -1,4 +1,4 @@
-import {invalidateRecordPages} from './record-cache.mjs';
+import {invalidateRecordPages} from './record-cache.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const defaultStatusDefinitions=[['Processing','#64748b','processing'],['Confirm','#16834a','confirm'],['Refuse','#c43f49','negative'],['No Response','#6661cb','no_answer'],['Don’t Call Again','#b93643','negative'],['Order Recently','#6377bd','processing'],['Busy','#7163b8','busy'],['Schedule','#af8219','schedule'],['Problem Solve','#16834a','positive'],['Interested','#2b8c63','positive'],['Not Interested','#bd3b49','negative'],['For Relative','#6b71bb','processing'],['Irregular','#a98519','processing'],['FL - 7 Days Later','#4e8b4d','schedule',7],['FL - 15 Days Later','#4e8b4d','schedule',15],['FL - 1 Month Later','#4e8b4d','schedule',30],['FL - 2 Months Later','#4e8b4d','schedule',60],['FL - 3 Months Later','#4e8b4d','schedule',90]].map(([name,color,kind,days=0],i)=>({id:'default-'+i,name,color,kind,days,active:true}));
 // Keep one visible choice for each status name. Historical workspace settings can

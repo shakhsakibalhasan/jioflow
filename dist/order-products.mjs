@@ -1,6 +1,6 @@
-import {catalogCard,cartCard} from './product-cards.mjs';
-import {productThumbnail} from './product-images.mjs';
-import {invalidateRecordPages} from './record-cache.mjs';
+import {catalogCard,cartCard} from './product-cards.mjs?v=cb589dfdb4';
+import {productThumbnail} from './product-images.mjs?v=cb589dfdb4';
+import {invalidateRecordPages} from './record-cache.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'৳'+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 export function bindOrderProducts({dialog,client,shop,order,items,canPrice=true,canDiscount=true,host=null,onCreate=null,createMode=false,readOnly=false}){

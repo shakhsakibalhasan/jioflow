@@ -1,5 +1,5 @@
-import {loadStatusDefinitions,paintStatusColor,defaultStatusDefinitions} from './custom-statuses.mjs';
-import {invalidateRecordPages} from './record-cache.mjs';
+import {loadStatusDefinitions,paintStatusColor,defaultStatusDefinitions} from './custom-statuses.mjs?v=cb589dfdb4';
+import {invalidateRecordPages} from './record-cache.mjs?v=cb589dfdb4';
 export const followupStatuses=['Processing','Confirm','Refuse','No Response','Don’t Call Again','Order Recently','Busy','Schedule','Problem Solve','Interested','Not Interested','For Relative','Irregular','FL - 7 Days Later','FL - 15 Days Later','FL - 1 Month Later','FL - 2 Months Later','FL - 3 Months Later'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const statusTone=s=>/not interested|refuse|don.t call/i.test(s)?'negative':/confirm|^interested$|problem solve/i.test(s)?'positive':/schedule|^FL /i.test(s)?'scheduled':/busy|no response|irregular/i.test(s)?'waiting':'processing';

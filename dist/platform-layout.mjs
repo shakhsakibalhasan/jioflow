@@ -1,7 +1,7 @@
-import {invalidateRecordPages} from './record-cache.mjs';
-import {openPageOptions} from './page-options.mjs';
+import {invalidateRecordPages} from './record-cache.mjs?v=cb589dfdb4';
+import {openPageOptions} from './page-options.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {startSlotLayout,applySlotLayout,editableLayoutElements} from './slot-layout.mjs';
+import {startSlotLayout,applySlotLayout,editableLayoutElements} from './slot-layout.mjs?v=cb589dfdb4';
 const revisions=new WeakMap();
 export async function bindPlatformLayout({root,client,openForm,reload,key,shopId=null}){
  const load=()=>shopId?client.rpc('jf_workspace_tools',{target_shop:shopId,tool:'load',details:{page:key}}).then(data=>data.layout||{}):client.rpc('jf_platform_layout',{page_key:key});const save=value=>shopId?client.rpc('jf_workspace_tools',{target_shop:shopId,tool:'save_layout',details:{page:key,value}}):client.rpc('jf_platform_layout',{page_key:key,layout_value:value});

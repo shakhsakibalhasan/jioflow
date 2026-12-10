@@ -1,5 +1,5 @@
-import{resetFollowup171}from'./custom-statuses.mjs';
-import {compactOrdersSummary167} from './workspace-design.mjs';
+import{resetFollowup171}from'./custom-statuses.mjs?v=cb589dfdb4';
+import {compactOrdersSummary167} from './workspace-design.mjs?v=cb589dfdb4';
 const watched132=new WeakSet();
 // Remove cancellation navigation/actions, retaining saved history and dismiss buttons.
 export function removeCancelledUi132(root){
@@ -10,12 +10,12 @@ export function removeCancelledUi132(root){
  root.querySelectorAll('[data-order-cancel]').forEach(el=>el.remove());
 }
 
-import {simplifyAgentDashboard118} from './agent-workspace.mjs';
-import {placeHeaderControls,bindPeriodPicker135} from './header-controls.mjs';
-import {cachedWorkspaceRecords} from './record-cache.mjs';
-import {showLoading} from './loading.mjs';
-import {recordTarget,recordStatus,summaryTarget} from './record-routing.mjs';
-import {bindCustomerImport} from './live-customer-import.mjs';
+import {simplifyAgentDashboard118} from './agent-workspace.mjs?v=cb589dfdb4';
+import {placeHeaderControls,bindPeriodPicker135} from './header-controls.mjs?v=cb589dfdb4';
+import {cachedWorkspaceRecords} from './record-cache.mjs?v=cb589dfdb4';
+import {showLoading} from './loading.mjs?v=cb589dfdb4';
+import {recordTarget,recordStatus,summaryTarget} from './record-routing.mjs?v=cb589dfdb4';
+import {bindCustomerImport} from './live-customer-import.mjs?v=cb589dfdb4';
 const supported=new Set(['dashboard','products','customers','followups','permanent','team','profile','shop','orders','new','import','courier','profit','agentreports','settings','platformsettings']);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createOriginalSections({client,navigate,onLiveAction=()=>false,onReady=()=>{},bridge=()=>window.JioFlowOriginalViews}){

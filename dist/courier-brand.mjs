@@ -1,5 +1,5 @@
-import {courierPreset,methodCourierType} from './courier-presets.mjs';
-import {readProductImage} from './product-images.mjs';
+import {courierPreset,methodCourierType} from './courier-presets.mjs?v=cb589dfdb4';
+import {readProductImage} from './product-images.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const uploadedCourierLogo=value=>typeof value==='string'&&value.length<=360000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value)?value:'';
 export const courierColor=value=>/^#[a-f\d]{6}$/i.test(value||'')?value:'#00a88c';

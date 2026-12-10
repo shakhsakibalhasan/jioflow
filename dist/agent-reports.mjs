@@ -1,5 +1,5 @@
-import {placeHeaderControls,bindPeriodPicker135,periodIso135} from './header-controls.mjs';
-import {bindRecordPanel} from './record-panel.mjs';
+import {placeHeaderControls,bindPeriodPicker135,periodIso135} from './header-controls.mjs?v=cb589dfdb4';
+import {bindRecordPanel} from './record-panel.mjs?v=cb589dfdb4';
 const generations=new WeakMap(),reportCaches=new WeakMap(),reportPolls135=new WeakMap();
 export function invalidateAgentReports(client){reportCaches.delete(client)}
 async function reportData(client,args){let cache=reportCaches.get(client);if(!cache){cache=new Map();reportCaches.set(client,cache)}const key=JSON.stringify([client.sessionVersion?.(),args]),old=cache.get(key);if(old&&old.until>Date.now())return old.promise;const next={until:Date.now()+15000};next.promise=client.rpc('jf_agent_report',args).catch(error=>{if(cache.get(key)===next)cache.delete(key);throw error});cache.set(key,next);while(cache.size>30)cache.delete(cache.keys().next().value);return next.promise}

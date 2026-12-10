@@ -1,18 +1,18 @@
-import{bindFollowupTabs171,normalizeFollowup171,loadFollowupSections174}from'./custom-statuses.mjs';
-import {bindFollowupFilters} from './followup-filters.mjs';
-import {loadStatusDefinitions,paintStatusBadges,fitRecordPills201,loadTagDefinitions,renderStatusTabs142,cachedStatusPalette} from './custom-statuses.mjs';
-import {bindFollowupStatus,statusTone} from './followup-status.mjs';
-import {openAssignmentPicker,openUnassignmentPicker153} from './assignment-picker.mjs';
+import{bindFollowupTabs171,normalizeFollowup171,loadFollowupSections174}from'./custom-statuses.mjs?v=cb589dfdb4';
+import {bindFollowupFilters} from './followup-filters.mjs?v=cb589dfdb4';
+import {loadStatusDefinitions,paintStatusBadges,fitRecordPills201,loadTagDefinitions,renderStatusTabs142,cachedStatusPalette} from './custom-statuses.mjs?v=cb589dfdb4';
+import {bindFollowupStatus,statusTone} from './followup-status.mjs?v=cb589dfdb4';
+import {openAssignmentPicker,openUnassignmentPicker153} from './assignment-picker.mjs?v=cb589dfdb4';
 export function agentStatus115(row){const value=String(row.workflow_label||row.followup_status||'').trim();return !value||['pending','processing','not_attempted'].includes(value.toLowerCase())?'Processing':value;}
 export function bindAddressTips115(panel){panel.querySelectorAll('[data-full-text]').forEach(el=>{el.removeAttribute('title');let close=()=>{};const show=()=>{close();const doc=el.ownerDocument,win=doc.defaultView,tip=doc.createElement('div');tip.className='record-address-tip115';tip.setAttribute('role','tooltip');tip.id='address-tip115';tip.textContent=el.dataset.fullText;doc.body.append(tip);el.setAttribute('aria-describedby',tip.id);const rect=el.getBoundingClientRect(),box=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(rect.left,win.innerWidth-box.width-8))+'px';tip.style.top=Math.max(8,rect.top-box.height-10)+'px';const hide=()=>close();close=()=>{tip.remove();el.removeAttribute('aria-describedby');win.removeEventListener('scroll',hide,true);win.removeEventListener('resize',hide);};win.addEventListener('scroll',hide,true);win.addEventListener('resize',hide);};el.onmouseenter=show;el.onfocus=show;el.onmouseleave=()=>close();el.onblur=()=>close();el.onkeydown=e=>{if(e.key==='Escape')close();};});}
 export function formatOrderDate(value){if(!value)return '—';const raw=String(value).trim();let d;const iso=raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T| )/),dmy=raw.match(/^(\d{1,2})[/. -](\d{1,2})[/. -](\d{4})$/);if(iso||dmy){const y=Number(iso?iso[1]:dmy[3]),m=Number(iso?iso[2]:dmy[1]),day=Number(iso?iso[3]:dmy[2]);d=new Date(Date.UTC(y,m-1,day));if(d.getUTCFullYear()!==y||d.getUTCMonth()!==m-1||d.getUTCDate()!==day)return '—'}else d=new Date(raw);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});}
 export function importedOrderDate100(details){if(Array.isArray(details?.original_columns)){const rows=details.original_columns,normalized=x=>String(x.column||'').toLowerCase().replace(/[^a-z0-9]/g,'');return (rows.find(x=>normalized(x)==='orderdate')||rows.find(x=>['orderedat','date'].includes(normalized(x))))?.value||''}return details?.ordered_at||details?.order_date||'';}
 
-import {customerCart183} from './order-products.mjs';
-import {recordPage,progressiveRecordPage,peekRecordCounts,invalidateRecordPages} from './record-cache.mjs';
-import {showLoading} from './loading.mjs';
-import {bindLiveOrders} from './online-orders.mjs';
-import {recordStatus} from './record-routing.mjs';
+import {customerCart183} from './order-products.mjs?v=cb589dfdb4';
+import {recordPage,progressiveRecordPage,peekRecordCounts,invalidateRecordPages} from './record-cache.mjs?v=cb589dfdb4';
+import {showLoading} from './loading.mjs?v=cb589dfdb4';
+import {bindLiveOrders} from './online-orders.mjs?v=cb589dfdb4';
+import {recordStatus} from './record-routing.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export async function queryAll103(client,table,query){const rows=[];for(let offset=0;;offset+=500){const chunk=await client.query(table,query+'&limit=500&offset='+offset);rows.push(...chunk);if(chunk.length<500)return rows;}}
 async function loadCustomerItems103(client,scope,orders){const rows=[];for(let i=0;i<orders.length;i+=50)rows.push(...await queryAll103(client,'jf_order_items','select=*&'+scope+'&order_id=in.('+orders.slice(i,i+50).map(o=>o.id).join(',')+')&order=id.asc'));return rows;}

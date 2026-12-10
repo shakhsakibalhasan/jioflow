@@ -7,3 +7,18 @@ await cp('assets','dist/assets',{recursive:true,filter:source=>!source.split('/'
 // Fetch the static module graph in parallel instead of discovering each import level serially.
 const preload=new Set();async function visitModule(file){if(preload.has(file))return;preload.add(file);const source=await readFile(file,'utf8');for(const match of source.matchAll(/(?:from\s*|import\s*)['"](\.\/[^'"]+\.(?:mjs|js))['"]/g)){const dependency=match[1].slice(2);if(!dependency.includes('/')&&!dependency.startsWith('server'))await visitModule(dependency)}}
 await visitModule('online.js');for(const html of ['index.html','online.html']){const path='dist/'+html,source=await readFile(path,'utf8');await writeFile(path,source.replace('</head>',[...preload].filter(f=>f!=='online.js').map(f=>'<link rel="modulepreload" href="'+f+'">').join('')+'</head>'))}
+
+// Asset versioning: every file URL gets ?v=<build hash>, so browsers can keep files for a year
+// and only download again after a deploy actually changes them (no re-check of ~70 files on each load).
+{
+ const {createHash}=await import('node:crypto');const {readdir}=await import('node:fs/promises');
+ const files=(await readdir('dist')).filter(f=>/\.(?:mjs|js|css|html)$/.test(f)).sort();
+ const hash=createHash('sha256');for(const f of files)hash.update(f+'\0'+await readFile('dist/'+f));
+ const build=hash.digest('hex').slice(0,10);
+ const spec=/((?:\bfrom|\bimport)\s*\(?\s*)(['"])\.\/([A-Za-z0-9_.\-\/]+\.(?:mjs|js))\2/g;
+ for(const f of files.filter(f=>/\.(?:mjs|js)$/.test(f))){const path='dist/'+f,source=await readFile(path,'utf8');const next=source.replace(spec,(m,lead,q,name)=>lead+q+'./'+name+'?v='+build+q);if(next!==source)await writeFile(path,next)}
+ for(const f of files.filter(f=>f.endsWith('.html'))){const path='dist/'+f,source=await readFile(path,'utf8');
+  const next=source.replace(/((?:href|src)=")([A-Za-z0-9_.\-]+\.(?:mjs|js|css))(?:\?v=[^"]*)?"/g,(m,lead,name)=>lead+name+'?v='+build+'"');
+  if(next!==source)await writeFile(path,next)}
+ console.log('Asset version',build);
+}
