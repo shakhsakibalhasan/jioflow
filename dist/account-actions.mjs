@@ -1,4 +1,4 @@
-import {openManagedPasswordReset} from './password-reset.mjs';
+import {openManagedPasswordReset} from './password-reset.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const permissionKeys=['orders','permanent','courier','users','assign','booking','products','import','export','profit','settings','approval','logout','integration','pull','price','discount','advance'];
 const labels={orders:'Agent: All Orders page',permanent:'Agent: Permanent Customer page',courier:'Agent: Couriers page',users:'Manage users & groups',assign:'Assign customers / enter orders',booking:'Courier booking',products:'Edit products',import:'Import data',export:'Export data',profit:'View cost & profit',settings:'Workspace settings',approval:'Approve Agent access',logout:'Force logout Agents',integration:'Courier integrations',pull:'Take more orders',price:'Change selling price',discount:'Give discounts',advance:'Record advance payments'};

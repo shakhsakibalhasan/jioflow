@@ -1,4 +1,4 @@
-import {openPageOptions} from './page-options.mjs';
+import {openPageOptions} from './page-options.mjs?v=cb589dfdb4';
 // Structural wrappers are row containers, not editable widgets themselves.
 export function editableLayoutElements(elements){const list=[...new Set(elements)].filter(el=>!el.matches('.followup-filter-bar,[data-live-record-panel]')&&!el.querySelector('[data-live-record-panel]')&&!el.matches('.original-restored-view,.stats,.dashboard-metrics,.dashboard-panels,.dashboard-grid,.insight-grid,.order-workbench,.order-workbench-panels,.customer-workspace-columns,.original-record-scope,.original-connection-notice,.original-header-actions,.jf-layout-row,.slot-layout-controls,script,style'));return list.filter(el=>!list.some(parent=>parent!==el&&parent.contains(el)))}
 // Explicit rows: dragging never moves a card to a different row.

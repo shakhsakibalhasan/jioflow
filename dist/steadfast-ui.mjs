@@ -1,10 +1,10 @@
-import {bindHistorySettings} from './history-settings.mjs';
-import {courierPresets,courierPreset} from './courier-presets.mjs';
-import {bookableCourierMethods} from './courier-options.mjs';
-import {courierCatalog,courierDefinition,courierCapabilities} from './courier-catalog.mjs';
-import {courierLogoFields,bindCourierLogoPreview,courierLogo} from './courier-brand.mjs';
-import {invalidateCourierHistory} from './courier-overview.mjs';
-import {readProductImage,productThumbnail} from './product-images.mjs';
+import {bindHistorySettings} from './history-settings.mjs?v=cb589dfdb4';
+import {courierPresets,courierPreset} from './courier-presets.mjs?v=cb589dfdb4';
+import {bookableCourierMethods} from './courier-options.mjs?v=cb589dfdb4';
+import {courierCatalog,courierDefinition,courierCapabilities} from './courier-catalog.mjs?v=cb589dfdb4';
+import {courierLogoFields,bindCourierLogoPreview,courierLogo} from './courier-brand.mjs?v=cb589dfdb4';
+import {invalidateCourierHistory} from './courier-overview.mjs?v=cb589dfdb4';
+import {readProductImage,productThumbnail} from './product-images.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'৳'+Number(v||0).toLocaleString('en-BD');
 export async function bindSteadfastOrder({dialog,client,shop,order,reload,methodId}){

@@ -1,11 +1,11 @@
 export function normalizeOrderSource134(value){const key=String(value||'').trim().toLowerCase().replaceAll(' ','_');return ['manual','phone','website','facebook','whatsapp','repeat_customer'].includes(key)?key:'phone'}
-import {courierDefinition} from './courier-catalog.mjs';
-import {deliveryOptions,bookableCourierMethods} from './courier-options.mjs';
-import {readOrderHandoff,clearOrderHandoff} from './order-handoff.mjs';
-import {catalogCard,cartCard} from './product-cards.mjs';
-import {bindOrderProducts} from './order-products.mjs';
-import {bindSteadfastOrder} from './steadfast-ui.mjs';
-import {productThumbnail} from './product-images.mjs';
+import {courierDefinition} from './courier-catalog.mjs?v=cb589dfdb4';
+import {deliveryOptions,bookableCourierMethods} from './courier-options.mjs?v=cb589dfdb4';
+import {readOrderHandoff,clearOrderHandoff} from './order-handoff.mjs?v=cb589dfdb4';
+import {catalogCard,cartCard} from './product-cards.mjs?v=cb589dfdb4';
+import {bindOrderProducts} from './order-products.mjs?v=cb589dfdb4';
+import {bindSteadfastOrder} from './steadfast-ui.mjs?v=cb589dfdb4';
+import {productThumbnail} from './product-images.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const requestKey=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};
 const money=v=>'৳'+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});

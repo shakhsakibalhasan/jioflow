@@ -1,4 +1,4 @@
-import {productThumbnail} from './product-images.mjs';
+import {productThumbnail} from './product-images.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'৳'+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 export function catalogCard(p,{attribute='data-order-product',selected=false}={}){return `<button type="button" class="product-pick live-product-pick jf-product-card ${selected?'is-selected':''}" ${attribute}="${esc(p.id)}" aria-pressed="${selected}">${productThumbnail(p.image_path,p.name,'jf-product-image')}<span class="jf-product-info"><strong>${esc(p.name)}</strong><small>${esc(p.sku||'')}</small><b>${money(p.sale_price)}</b></span><span class="jf-product-add" aria-hidden="true">+</span></button>`}

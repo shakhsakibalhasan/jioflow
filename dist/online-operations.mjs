@@ -1,4 +1,4 @@
-import {productImageField,readProductImage,productThumbnail} from './product-images.mjs';
+import {productImageField,readProductImage,productThumbnail} from './product-images.mjs?v=cb589dfdb4';
 // Real, shop-scoped product/customer/follow-up screens. No sample records.
 const money=n=>new Intl.NumberFormat('en-BD',{style:'currency',currency:'BDT'}).format(Number(n||0));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

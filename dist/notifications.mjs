@@ -6,7 +6,7 @@ export function notificationSound148(popup=false){
 function installSounds148(doc){if(doc._sounds148)return;doc._sounds148=true;const unlock=()=>{try{const Audio=doc.defaultView.AudioContext||doc.defaultView.webkitAudioContext;if(Audio){audio148??=new Audio();audio148.resume().catch(()=>{})}}catch{}};doc.addEventListener('pointerdown',unlock);doc.addEventListener('keydown',unlock);
  const observer=new doc.defaultView.MutationObserver(records=>{let popup=false;for(const r of records){if(r.type==='attributes'&&r.target.matches('dialog[open],[role="alertdialog"]')&&!r.oldValue)popup=true;for(const n of r.addedNodes||[])if(n.nodeType===1&&(n.matches('dialog[open],[role="alertdialog"]')||n.querySelector('dialog[open],[role="alertdialog"]')))popup=true}if(popup)notificationSound148(true)});observer.observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open'],attributeOldValue:true});}
 const outsideBindings134=new WeakSet();
-import {openManagedPasswordReset} from './password-reset.mjs';
+import {openManagedPasswordReset} from './password-reset.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bell='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0v7l3 3H3l3-3zM10 21h4"/></svg>';
 export function notificationBar({feed={items:[]},resets=[],logins=[],shops=[],shopId='all',open=false,error=''}){

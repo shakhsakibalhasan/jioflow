@@ -1,4 +1,4 @@
-import {productThumbnail} from './product-images.mjs';
+import {productThumbnail} from './product-images.mjs?v=cb589dfdb4';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:0});
 export function dhakaClock(now=new Date()){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]));return {day:`${parts.year}-${parts.month}-${parts.day}`,month:`${parts.year}-${parts.month}`,date:Number(parts.day),minutes:Number(parts.hour)*60+Number(parts.minute),lastDay:new Date(Date.UTC(Number(parts.year),Number(parts.month),0)).getUTCDate()}}

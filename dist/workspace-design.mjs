@@ -1,5 +1,5 @@
-import {agentSections118} from './agent-workspace.mjs';
-import {storageBoxMarkup} from './storage-usage.mjs';
+import {agentSections118} from './agent-workspace.mjs?v=cb589dfdb4';
+import {storageBoxMarkup} from './storage-usage.mjs?v=cb589dfdb4';
 // Original JioFlow visual components, isolated from browser-local demo state.
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chartColors=['#99d13e','#294d3b','#8abca5','#c0d7a3','#a9b7c8','#d5ba91'];
