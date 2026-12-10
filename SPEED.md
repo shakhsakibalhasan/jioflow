@@ -18,13 +18,18 @@ These rules keep JioFlow fast. Check them whenever you change the database or th
    index exactly, including partial-index conditions (`archived_at is null`).
 3. **No full-table scans on page load.** Lists built from all order history (statuses, tags, options)
    must be cached (`jf_page_cache201`, see `jf_pull_options201`).
-4. **Imports stay fast.** Do not add per-row triggers to `jf_customers`, `jf_order_history` or
+4. **Owner/admin Follow-up list (fastpage202).** The first (fast) list call uses
+   `jioflow_private.jf_fast_page202`, which sorts by `jf_latest_order201.order_date` with an index walk.
+   It relies on `jf_latest_order201.order_date` being equal to the list's sort date
+   (latest history date vs native order date). If you change how either is computed, keep them equal
+   or remove the fastpage202 call from `jf_workspace_page_fast_staff73`.
+5. **Imports stay fast.** Do not add per-row triggers to `jf_customers`, `jf_order_history` or
    `jf_followups`. Measure a 500-row `jf_history_import` append145 (rolled back) before and after
    any change near imports. Budget: under 3 s per 500 rows.
 
 ## Build and browser
 
-5. **Asset versioning.** `build.mjs` adds `?v=<build hash>` to every JS/CSS URL, and `vercel.json`
+6. **Asset versioning.** `build.mjs` adds `?v=<build hash>` to every JS/CSS URL, and `vercel.json`
    caches those URLs for a year. Import local modules only with static `'./file.mjs'` paths so the
    build can version them; never import a local file by a computed name.
 
