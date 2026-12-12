@@ -1,0 +1,11 @@
+-- Fix: the agent "no new customer" rule (agent_add_block201) also blocked order saving,
+-- because jf_save_order looks up / creates the customer through jf_save_customer(shop, null, ...).
+-- Applied as patches (old definitions saved in jioflow_private.function_backups):
+-- 1) public.jf_save_customer: the agent check moved to the insert branch:
+--      if old.id is null and not has_permission(shop,'assign')
+--         and coalesce(current_setting('jioflow.order_save202',true),'')<>'on'
+--      then raise exception 'Agents cannot add customers.';
+--    (agents can still update their own customers; adding a brand-new customer by hand stays blocked)
+-- 2) public.jf_save_order: right after the session check,
+--      perform set_config('jioflow.order_save202','on',true);
+--    so an order can find or create its customer.
