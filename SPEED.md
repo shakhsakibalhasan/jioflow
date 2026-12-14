@@ -26,6 +26,12 @@ These rules keep JioFlow fast. Check them whenever you change the database or th
 5. **Imports stay fast.** Do not add per-row triggers to `jf_customers`, `jf_order_history` or
    `jf_followups`. Measure a 500-row `jf_history_import` append145 (rolled back) before and after
    any change near imports. Budget: under 3 s per 500 rows.
+6. **Agent Reports (agentkpi202).** Per-agent KPIs come from one pass
+   (`jioflow_private.jf_kpi_by_agent202b`) via `jf_agent_report_compute202`. If you change
+   `jf_kpi_regular_customers`, change `jf_kpi_by_agent202b` the same way and prove they match per agent.
+7. **Order Pull options (pullopts202).** `jf_pull_options201` keeps its result until `jf_order_history`
+   changes (pg_stat insert/delete counter), max 24 h. If options ever read another table, add that
+   table's counter to the fingerprint.
 
 ## Build and browser
 
