@@ -1,8 +1,8 @@
 // Public project configuration. Role checks and data visibility come from Supabase.
 
 export const LIVE_CONFIG = {
-  url: 'https://krsfldvxneoujmpquugr.supabase.co',
-  key: 'sb_publishable_ICeVpDE9iBQU5H8jE6XVPQ_-md5JGTQ'
+  url: 'https://api.jioflowbd.com',
+  key: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc5NzMxMzgwMCwiZXhwIjo0OTUyOTg3NDAwLCJyb2xlIjoiYW5vbiJ9.GARXMbnng87sso91G0OSh1iIX5Kbq1LeOQXi_RpMhUg'
 };
 export function createLiveClient({fetcher=fetch,storage=globalThis.localStorage||sessionStorage,config=LIVE_CONFIG}={}){
  const storageKey='jioflow.online.session.v1';let session=null,refreshing=null,epoch=0,dataRevision132=0;
