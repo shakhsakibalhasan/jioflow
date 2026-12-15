@@ -31,7 +31,11 @@ These rules keep JioFlow fast. Check them whenever you change the database or th
    `jf_kpi_regular_customers`, change `jf_kpi_by_agent202b` the same way and prove they match per agent.
 7. **Order Pull options (pullopts202).** `jf_pull_options201` keeps its result until `jf_order_history`
    changes (pg_stat insert/delete counter), max 24 h. If options ever read another table, add that
-   table's counter to the fingerprint.
+   table's counter to the fingerprint. The cache lives in `jioflow_private.jf_pull_options_cache202`
+   (not `jf_page_cache201`, which `jf_followup_page171` cleans every 10 minutes).
+8. **Customers page filters (filter203).** Do not call SECURITY DEFINER SQL functions such as
+   `jf_latest_orders201` inside big list queries: they are never inlined, so filters cannot use indexes.
+   Read the table directly with the same conditions.
 
 ## Build and browser
 
