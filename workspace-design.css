@@ -1404,3 +1404,8 @@ html #app .workspace-transition165>.workspace-preview165{position:relative;inset
 /* 201: no colour fade while boxes are drawn on a page switch (stops the flicker) */
 #app #view .stats :is(.metric-tile,.insight-tile,.overview-tile),#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile) *{transition:none!important;animation:none!important}
 @media(hover:hover){#app #view .stats :is(.metric-tile,.insight-tile,.overview-tile):hover{transition:transform .16s ease!important}}
+
+/* pools220 */
+.account-edit190 .pull-choice-row.pull-choice-zero{opacity:.45}
+.account-edit190 .pull-choice-row.pull-choice-zero .pull-choice-count{background:transparent!important}
+.account-edit190 .pull-both-hint{margin:6px 0 2px;padding:8px 11px;border-radius:10px;background:var(--accent-soft,#eff8e7);color:var(--text,#1f261d)!important;font-weight:600}

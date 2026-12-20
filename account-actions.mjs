@@ -60,10 +60,35 @@ export function createAccountActions({client,openForm,reload,profiles,current,sh
       const statuses=normalize(importedRows);
       const tags=normalize(tagRows);
       pullOptions={statuses:statuses.map(row=>row.value),tags:tags.map(row=>row.value)};
-      const optionRows=(rows,selected,prefix)=>rows.length?rows.map((row,i)=>`<label class="pull-choice-row" title="${esc(row.value)}"><input type="checkbox" name="${prefix}_${i}" value="${esc(row.value)}" ${(selected||[]).includes(row.value)?'checked':''}><span class="pull-choice-name">${esc(row.value)}</span><span class="pull-choice-count" aria-label="${row.count.toLocaleString('en-US')} available customers">${row.count.toLocaleString('en-US')}</span></label>`).join(''):'<div class="pull-options-empty">No imported values found yet. Add them in your Import Template.</div>';
+      const optionRows=(rows,selected,prefix)=>rows.length?rows.map((row,i)=>`<label class="pull-choice-row" title="${esc(row.value)}" data-pull-kind="${prefix}" data-pull-base="${row.count}"><input type="checkbox" name="${prefix}_${i}" value="${esc(row.value)}" ${(selected||[]).includes(row.value)?'checked':''}><span class="pull-choice-name">${esc(row.value)}</span><span class="pull-choice-count" aria-label="${row.count.toLocaleString('en-US')} available customers">${row.count.toLocaleString('en-US')}</span></label>`).join(''):'<div class="pull-options-empty">No imported values found yet. Add them in your Import Template.</div>';
       const dropdown=(title,caption,rows,selected,prefix)=>`<div class="pull-option-field"><div class="pull-option-label"><strong>${esc(title)}</strong><small>${esc(caption)}</small></div><details class="pull-multiselect pull-premium-select"><summary><span data-pull-summary>${rows.length?esc((selected||[]).filter(v=>rows.some(r=>r.value===v)).length+' selected · '+rows.length+' options'):'No imported options available'}</span><span class="pull-dropdown-chevron" aria-hidden="true">⌄</span></summary><div class="pull-setting-options pull-option-list">${optionRows(rows,selected,prefix)}</div></details></div>`;
       inline.innerHTML=`<label class="pull-setting-choice pull-enable"><input type="checkbox" name="pull_enabled" ${initial.enabled?'checked':''}> Enable Agent Order Pull</label><div class="form-grid pull-number-grid"><label class="field">Orders per Pull<input name="pull_batch" type="number" min="1" max="500" step="1" required value="${Number(initial.batch_size)||20}"><small>Choose 1–500 orders</small></label><label class="field">Daily Limit<input name="pull_daily" type="number" min="1" max="1000" step="1" required value="${Number(initial.daily_limit)||50}"><small>Choose 1–1,000 orders</small></label></div><label class="pull-setting-choice pull-empty-rule"><input type="checkbox" name="pull_require_empty" ${initial.require_empty?'checked':''}> Only when Processing queue is empty</label><div class="pull-category-heading">Allowed order pools <small>Select the options this Agent may pull</small></div>${dropdown('By Imported Status','Values in your Imported Status column',statuses,initial.imported_statuses,'status')}${dropdown('By Customer Tag 1','Values in your Import Template Custom Tag 1 column',tags,initial.customer_tags,'tag')}`;
       inline.querySelectorAll('.pull-multiselect').forEach(details=>details.addEventListener('change',()=>{const count=details.querySelectorAll('input[type=checkbox]:checked').length;const total=details.querySelectorAll('input[type=checkbox]').length;const label=details.querySelector('[data-pull-summary]');if(label)label.textContent=count+' selected · '+total+' options';}));
+      // pools220: counts follow the other group's choices (status x tag matrix from the server); Agent gets only the overlap.
+      const matrix=Array.isArray(counts?.matrix)?counts.matrix:null;
+      if(matrix){
+        const cell=new Map(matrix.filter(x=>x&&typeof x.s==='string'&&typeof x.t==='string').map(x=>[x.s.trim()+'\u0001'+x.t.trim(),Math.max(0,Number(x.n)||0)]));
+        const heading=inline.querySelector('.pull-category-heading');
+        const both=document.createElement('div');both.className='pull-both-hint small muted';both.hidden=true;heading?.after(both);
+        const recount=()=>{
+          const checked=kind=>[...inline.querySelectorAll(`[data-pull-kind="${kind}"] input:checked`)].map(i=>i.value);
+          const st=checked('status'),tg=checked('tag');
+          inline.querySelectorAll('[data-pull-kind]').forEach(row=>{
+            const input=row.querySelector('input'),kind=row.dataset.pullKind,other=kind==='status'?tg:st;
+            const n=other.length?other.reduce((sum,o)=>sum+(cell.get(kind==='status'?input.value+'\u0001'+o:o+'\u0001'+input.value)||0),0):Number(row.dataset.pullBase)||0;
+            const badge=row.querySelector('.pull-choice-count');
+            if(badge){badge.textContent=n.toLocaleString('en-US');badge.setAttribute('aria-label',n.toLocaleString('en-US')+' available customers');}
+            row.classList.toggle('pull-choice-zero',n===0);
+            input.disabled=n===0&&!input.checked;
+          });
+          if(st.length&&tg.length){
+            const total=st.reduce((sum,s)=>sum+tg.reduce((a,t)=>a+(cell.get(s+'\u0001'+t)||0),0),0);
+            both.textContent=`Agent gets only customers matching both choices: ${total.toLocaleString('en-US')} available`;both.hidden=false;
+          }else both.hidden=true;
+        };
+        inline.addEventListener('change',e=>{if(e.target.closest?.('[data-pull-kind]'))recount();});
+        recount();
+      }
       pullLoaded=true;
     }).catch(error=>{
       if(!dialog.isConnected)return;
