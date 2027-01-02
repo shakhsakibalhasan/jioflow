@@ -344,10 +344,11 @@ function paintGroupPull221({grid,client,shopId,groups,openForm,canManage,reload}
 }
 function openGroupPull221({client,shopId,group,openForm,reload}){
  if(!group)return;let options=null,loaded=false;
- const dialog=openForm('Pull settings · '+group.name,`<p class="small muted">Every Agent in this group follows these Take More Orders settings (their own settings are kept and apply again if they leave the group). One customer still never goes to two Agents.</p><div data-group-pull-body221 aria-live="polite"><p class="small muted">Loading Order Pull options…</p></div><div data-group-pull-remove221 hidden class="section-gap"><button type="button" class="danger" data-group-pull-clear221>Stop group rule (Agents use their own settings)</button></div>`,async f=>{
+ const dialog=openForm('Pull settings · '+group.name,`<p class="small muted">Every Agent in this group follows these Take More Orders settings (their own settings are kept and apply again if they leave the group). One customer still never goes to two Agents.</p><section class="account-inline-pull account-section190"><header><h3>Take More Orders</h3><p class="small muted">Set what every Agent in this group can pull.</p></header><div data-pull-inline-body data-group-pull-body221 aria-live="polite"><p class="small muted">Loading Order Pull options…</p></div></section><div data-group-pull-remove221 hidden class="section-gap"><button type="button" class="danger" data-group-pull-clear221>Stop group rule (Agents use their own settings)</button></div>`,async f=>{
   if(!loaded||!options)throw Error('Order Pull options are still loading. Please retry.');
   await client.rpc('jf_group_pull_config221',{target_shop:shopId,target_group:group.id,config:readPullConfig221(f,options)});await reload();
  });
+ dialog?.classList?.add('account-edit190');
  const body=dialog?.querySelector('[data-group-pull-body221]');if(!body)return dialog;
  Promise.all([client.rpc('jf_group_pull_config221',{target_shop:shopId,target_group:group.id,config:null}),client.rpc('jf_agent_pull_option_counts',{target_shop:shopId})]).then(([cfg,counts])=>{
   if(!dialog.isConnected)return;options=renderPullEditor221(body,cfg||{},counts,{subject:'group'});loaded=true;
