@@ -1,4 +1,5 @@
 import {openManagedPasswordReset} from './password-reset.mjs';
+import {renderPullEditor221,readPullConfig221,pullChanged221} from './pull-editor221.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const permissionKeys=['orders','permanent','courier','users','assign','booking','products','import','export','profit','settings','approval','logout','integration','pull','price','discount','advance'];
 const labels={orders:'Agent: All Orders page',permanent:'Agent: Permanent Customer page',courier:'Agent: Couriers page',users:'Manage users & groups',assign:'Assign customers / enter orders',booking:'Courier booking',products:'Edit products',import:'Import data',export:'Export data',profit:'View cost & profit',settings:'Workspace settings',approval:'Approve Agent access',logout:'Force logout Agents',integration:'Courier integrations',pull:'Take more orders',price:'Change selling price',discount:'Give discounts',advance:'Record advance payments'};
@@ -23,18 +24,13 @@ export function createAccountActions({client,openForm,reload,profiles,current,sh
  const email=String(f.get('email')||p.email).trim().toLowerCase();if(oldRole==='agent'&&!own&&(email!==p.email.toLowerCase()||p.pending_email)){const result=await client.manage({action:'agent_email_change191',user_id:p.id,email});message+=' '+result.message;}else if(email!==p.email.toLowerCase()&&email!==String(p.pending_email||'').toLowerCase()){try{if(own){await client.changeEmail(email);message+=' Email change confirmation requested. Check both inboxes.'}else{const result=await client.manage({action:'account_email_change',user_id:p.id,email});message+=' '+result.message}}catch(error){message+=' Email was not changed: '+error.message}}
  if(oldRole==='agent'&&access&&m?.id&&oldShop){
    if(!pullLoaded)throw Error('Order Pull options are still loading. Please retry Save Changes.');
-   const chosen=(prefix,values)=>values.filter((_,i)=>f.get(`${prefix}_${i}`));
-   const batchRaw=String(f.get('pull_batch')||'').trim(),dailyRaw=String(f.get('pull_daily')||'').trim();
-   const batchValue=Number(batchRaw),dailyValue=Number(dailyRaw);
-   if(!/^\d+$/.test(batchRaw)||!Number.isSafeInteger(batchValue)||batchValue<1||batchValue>500)throw Error('Orders per Pull must be a whole number from 1 to 500.');
-   if(!/^\d+$/.test(dailyRaw)||!Number.isSafeInteger(dailyValue)||dailyValue<1||dailyValue>1000)throw Error('Daily Limit must be a whole number from 1 to 1000.');
-   const pullConfig={enabled:!!f.get('pull_enabled'),batch_size:batchValue,daily_limit:dailyValue,require_empty:!!f.get('pull_require_empty'),imported_statuses:chosen('status',pullOptions.statuses),customer_tags:chosen('tag',pullOptions.tags)};
-   const prev=pullInitial;
-   if(prev&&(['enabled','batch_size','daily_limit','require_empty'].some(k=>pullConfig[k]!==prev[k]) ||
-       JSON.stringify(pullConfig.imported_statuses)!==JSON.stringify(prev.imported_statuses||[]) ||
-       JSON.stringify(pullConfig.customer_tags)!==JSON.stringify(prev.customer_tags||[]))){
-     await client.rpc('jf_agent_pull_config',{target_shop:oldShop,target_membership:m.id,config:pullConfig});
-     message+=' Order Pull settings saved.';
+   // 221: an Agent in a group with Pull settings follows the group; the Agent's own settings are not edited here.
+   if(!pullInitial?.group_id&&f.has('pull_batch')){
+     const pullConfig=readPullConfig221(f,pullOptions);
+     if(pullInitial&&pullChanged221(pullConfig,pullInitial)){
+       await client.rpc('jf_agent_pull_config',{target_shop:oldShop,target_membership:m.id,config:pullConfig});
+       message+=' Order Pull settings saved.';
+     }
    }
  }
  await reload();notice(message);
@@ -53,42 +49,9 @@ export function createAccountActions({client,openForm,reload,profiles,current,sh
     ]).then(([initial,counts])=>{
       if(!dialog.isConnected)return;
       pullInitial=initial;
-      const importedRows=Array.isArray(counts?.imported_statuses)?counts.imported_statuses:[];
-      const tagRows=Array.isArray(counts?.customer_tags)?counts.customer_tags:[];
-      // Preserve canonical imported values and counts; never invent a label or a count.
-      const normalize=rows=>rows.filter(row=>row&&typeof row.value==='string'&&row.value.trim()).map(row=>({value:row.value.trim(),count:Math.max(0,Number(row.count)||0)}));
-      const statuses=normalize(importedRows);
-      const tags=normalize(tagRows);
-      pullOptions={statuses:statuses.map(row=>row.value),tags:tags.map(row=>row.value)};
-      const optionRows=(rows,selected,prefix)=>rows.length?rows.map((row,i)=>`<label class="pull-choice-row" title="${esc(row.value)}" data-pull-kind="${prefix}" data-pull-base="${row.count}"><input type="checkbox" name="${prefix}_${i}" value="${esc(row.value)}" ${(selected||[]).includes(row.value)?'checked':''}><span class="pull-choice-name">${esc(row.value)}</span><span class="pull-choice-count" aria-label="${row.count.toLocaleString('en-US')} available customers">${row.count.toLocaleString('en-US')}</span></label>`).join(''):'<div class="pull-options-empty">No imported values found yet. Add them in your Import Template.</div>';
-      const dropdown=(title,caption,rows,selected,prefix)=>`<div class="pull-option-field"><div class="pull-option-label"><strong>${esc(title)}</strong><small>${esc(caption)}</small></div><details class="pull-multiselect pull-premium-select"><summary><span data-pull-summary>${rows.length?esc((selected||[]).filter(v=>rows.some(r=>r.value===v)).length+' selected · '+rows.length+' options'):'No imported options available'}</span><span class="pull-dropdown-chevron" aria-hidden="true">⌄</span></summary><div class="pull-setting-options pull-option-list">${optionRows(rows,selected,prefix)}</div></details></div>`;
-      inline.innerHTML=`<label class="pull-setting-choice pull-enable"><input type="checkbox" name="pull_enabled" ${initial.enabled?'checked':''}> Enable Agent Order Pull</label><div class="form-grid pull-number-grid"><label class="field">Orders per Pull<input name="pull_batch" type="number" min="1" max="500" step="1" required value="${Number(initial.batch_size)||20}"><small>Choose 1–500 orders</small></label><label class="field">Daily Limit<input name="pull_daily" type="number" min="1" max="1000" step="1" required value="${Number(initial.daily_limit)||50}"><small>Choose 1–1,000 orders</small></label></div><label class="pull-setting-choice pull-empty-rule"><input type="checkbox" name="pull_require_empty" ${initial.require_empty?'checked':''}> Only when Processing queue is empty</label><div class="pull-category-heading">Allowed order pools <small>Select the options this Agent may pull</small></div>${dropdown('By Imported Status','Values in your Imported Status column',statuses,initial.imported_statuses,'status')}${dropdown('By Customer Tag 1','Values in your Import Template Custom Tag 1 column',tags,initial.customer_tags,'tag')}`;
-      inline.querySelectorAll('.pull-multiselect').forEach(details=>details.addEventListener('change',()=>{const count=details.querySelectorAll('input[type=checkbox]:checked').length;const total=details.querySelectorAll('input[type=checkbox]').length;const label=details.querySelector('[data-pull-summary]');if(label)label.textContent=count+' selected · '+total+' options';}));
-      // pools220: counts follow the other group's choices (status x tag matrix from the server); Agent gets only the overlap.
-      const matrix=Array.isArray(counts?.matrix)?counts.matrix:null;
-      if(matrix){
-        const cell=new Map(matrix.filter(x=>x&&typeof x.s==='string'&&typeof x.t==='string').map(x=>[x.s.trim()+'\u0001'+x.t.trim(),Math.max(0,Number(x.n)||0)]));
-        const heading=inline.querySelector('.pull-category-heading');
-        const both=document.createElement('div');both.className='pull-both-hint small muted';both.hidden=true;heading?.after(both);
-        const recount=()=>{
-          const checked=kind=>[...inline.querySelectorAll(`[data-pull-kind="${kind}"] input:checked`)].map(i=>i.value);
-          const st=checked('status'),tg=checked('tag');
-          inline.querySelectorAll('[data-pull-kind]').forEach(row=>{
-            const input=row.querySelector('input'),kind=row.dataset.pullKind,other=kind==='status'?tg:st;
-            const n=other.length?other.reduce((sum,o)=>sum+(cell.get(kind==='status'?input.value+'\u0001'+o:o+'\u0001'+input.value)||0),0):Number(row.dataset.pullBase)||0;
-            const badge=row.querySelector('.pull-choice-count');
-            if(badge){badge.textContent=n.toLocaleString('en-US');badge.setAttribute('aria-label',n.toLocaleString('en-US')+' available customers');}
-            row.classList.toggle('pull-choice-zero',n===0);
-            input.disabled=n===0&&!input.checked;
-          });
-          if(st.length&&tg.length){
-            const total=st.reduce((sum,s)=>sum+tg.reduce((a,t)=>a+(cell.get(s+'\u0001'+t)||0),0),0);
-            both.textContent=`Agent gets only customers matching both choices: ${total.toLocaleString('en-US')} available`;both.hidden=false;
-          }else both.hidden=true;
-        };
-        inline.addEventListener('change',e=>{if(e.target.closest?.('[data-pull-kind]'))recount();});
-        recount();
-      }
+      if(initial?.group_id){
+        inline.innerHTML=`<p class="pull-group-follow221"><strong>Follows the Pull settings of group “${esc(initial.group_name||'Group')}”.</strong><br><span class="small muted">${initial.enabled?'On':'Off'} · ${Number(initial.batch_size)||20} per pull · ${Number(initial.daily_limit)||50}/day. Change them from the group's Pull settings on the Users & groups page. This Agent's own settings apply again after leaving the group.</span></p>`;
+      }else pullOptions=renderPullEditor221(inline,initial,counts,{subject:'Agent'});
       pullLoaded=true;
     }).catch(error=>{
       if(!dialog.isConnected)return;
