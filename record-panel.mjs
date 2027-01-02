@@ -186,6 +186,14 @@ export async function bindRecordPanel({root,context,client,openForm,reload,navig
   newOrderButton?.remove();
   bindFollowupStatus({dialog,customer:c,followup:f?{...f,latest_note166:notes?.[0]?.note||notes?.[0]?.note_text||'',has_saved_status166:!!notes?.length||!!f.last_contact_at}:f,client,shop,editable,reload,onSaved:async(next)=>{
      await refreshCustomerActivity();
+     // 223: an Agent's successful status update closes the panel and opens Assigned → Processing (next customer).
+     if(context.accountRole==='Agent'){
+       selected.clear();page=0;invalidateRecordPages(client);
+       try{dialog.close?.()}catch{}
+       navigate('followups',{group171:'assigned',sub171:'processing176',status:'all',_page152:0},section==='followups'?{inline:true}:{});
+       if(section==='followups')await load();
+       return;
+     }
      if(section==='followups'||permanentPage201){
        // Keep selection and URL in sync with the new workflow status without a browser reload.
        if(c.assigned_membership_id&&next!=='Processing'&&['assigned','completed'].includes(filters.group171)){
