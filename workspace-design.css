@@ -1409,3 +1409,6 @@ html #app .workspace-transition165>.workspace-preview165{position:relative;inset
 .account-edit190 .pull-choice-row.pull-choice-zero{opacity:.45}
 .account-edit190 .pull-choice-row.pull-choice-zero .pull-choice-count{background:transparent!important}
 .account-edit190 .pull-both-hint{margin:6px 0 2px;padding:8px 11px;border-radius:10px;background:var(--accent-soft,#eff8e7);color:var(--text,#1f261d)!important;font-weight:600}
+/* 221: invisible link over each sidebar item, so right click / middle click / Ctrl+click open it in a new tab */
+.nav button[data-section]{position:relative}
+.nav button[data-section]>a.nav-link221{position:absolute;inset:0;z-index:1;border-radius:inherit;color:inherit;background:none}

@@ -13,8 +13,12 @@ function ringVisual(rows,label){const total=sumBy(rows,r=>r.value),active=rows.f
 
 export const routeTitles={dashboard:'Dashboard',shops:'Shops',shop:'Shop overview',owners:'Owners',admins:'Admins',agents:'Agents',accounts:'Account Access',products:'Products',customers:'Customers',permanent:'Permanent Clients',followups:'Follow-ups',orders:'All Orders',new:'New Order',import:'Order Import',courier:'Couriers',deliverymethods:'Delivery Methods',profit:'Profit',agentreports:'Agent Reports',team:'Users & groups',settings:'Workspace Settings',platformsettings:'Platform Settings',profile:'My Profile'};
 const routeIcon=id=>({shops:'stores',shop:'stores',owners:'customers',admins:'customers',agents:'customers',accounts:'customers',team:'customers',followups:'phone',permanent:'customers',new:'plus',import:'upload',profit:'reports',agentreports:'reports',profile:'customers',deliverymethods:'settings',platformsettings:'settings'}[id]||id);
-const routeButton=(id,label,active)=>`<button data-section="${id}" class="${active===id?'active':''}">${ico(routeIcon(id))}${esc(label||routeTitles[id])}</button>`;
+// Each sidebar item carries a real link (#section, plus the open shop) so right click "Open link in new tab", middle click and Ctrl/Cmd+click work (221).
+let linkScope221='';
+const routeHref221=id=>'#'+id+linkScope221;
+const routeButton=(id,label,active)=>`<button data-section="${id}" class="${active===id?'active':''}">${ico(routeIcon(id))}${esc(label||routeTitles[id])}<a class="nav-link221" href="${esc(routeHref221(id))}" tabindex="-1" aria-hidden="true"></a></button>`;
 export function workspaceShell({role,profile,shops,shopId,section,insideShop,content,actions='',permissions={}}){
+ linkScope221=shopId&&shopId!=='all'?'?jf_shop='+encodeURIComponent(shopId)+(insideShop?'&jf_inside=1':''):'';
  const shop=shops.find(s=>s.id===shopId),name=shop?.name||(role==='Creator'?'All Shops':shops[0]?.name||'Awaiting assignment');
  const local=['dashboard','followups','permanent',...(role==='Agent'?[...(permissions.import?['import']:[]),...(permissions.products?['products']:[])]:['import','products']),...(role==='Agent'?[...(permissions.profit?['profit']:[]),...(permissions.users?['team','accounts']:permissions.approval||permissions.logout?['accounts']:[]),...(permissions.settings?['settings']:[])]:['profit','agentreports','team','admins','settings'])];
  const allowed118=role==='Agent'?agentSections118(permissions):null;
