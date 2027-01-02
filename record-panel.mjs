@@ -247,7 +247,7 @@ export function recordStatusCells144(r,entity,section){
  const agentLabel154=entity==='orders'?(r.customer_workflow154==null?'—':agentStatus115({workflow_label:r.customer_workflow154})):agentStatus115(r);
  const outcome=r.agent_outcome144;
  const response=outcome!=null?(outcome.customer||(outcome.call==='not_connected'?'not_connected':'')):(r.customer_status130||r.call_outcome||'');
- const labels={positive:'Positive',intermediate:'Intermediate',negative:'Negative',irregular:'Irregular',not_connected:'Not Connected',connected:'Connected',no_answer:'Not Connected',busy:'Not Connected'};
+ const labels={positive:'Positive',intermediate:'Intermediate',negative:'Negative',irregular:'Irregular',others:'Others',not_connected:'Not Connected',connected:'Connected',no_answer:'Not Connected',busy:'Not Connected'};
  const tone=/deliver/i.test(String(value))?'completed':/return|cancel|refus/i.test(String(value))?'cancelled':'pending';
  return `<td data-imported-status144><span class="record-status-pill record-status-${esc(tone)}">${esc(value||'—')}</span></td><td data-agent-status115><span class="record-status-pill record-followup-tone-${statusTone(agentLabel154)}">${esc(agentLabel154)}</span>${labels[response]?`<small data-agent-response144>${esc(labels[response])}</small>`:''}</td>`;
 }
